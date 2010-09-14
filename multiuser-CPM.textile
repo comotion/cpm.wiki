@@ -1,0 +1,17 @@
+Many users can share passwords with CPM securely.
+The way CPM does this is by encrypting the password database with several public keys. This way all the keys on the recipient list can decrypt the password database.
+
+.h2 Howto setup multiuser CPM
+
+# Make sure you have the keys of the folks you are sharing your passwords with
+## gpg --list-keys MyBuddy
+# Enter CPM and hit CTRL-K
+# Hit CTRL-A to add a key
+# Write the email address of the key you want to add, and hit ENTER
+## In unpatched CPM, the new key will not show up in the list unless you hit ENTER two more times.
+# quit CPM, saving the database
+# DONE! the database can be opened by MyBuddy's key. Repeat for OtherBuddy etc.
+
+A practical way to share the database is either through
+* wrapper scrips that check the database in and out of GIT or SVN
+* a common system that stores the database, accessible to both users
