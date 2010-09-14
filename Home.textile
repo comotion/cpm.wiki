@@ -16,7 +16,7 @@ chmod +s cpm
 make install
 
 *Set up* your password db:
-#  if you don't have one already
+ if you don't have one already
 cp conf/cpmrc-default ~/.cpmrc
 cd share/cpm 
 ./import.sh general passwordsafe/example.txt
