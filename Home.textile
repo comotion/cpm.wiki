@@ -15,9 +15,11 @@ chmod +s cpm
 *Install* with: 
 make install
 
-*Set up* your password db with:
+*Set up* your password db:
+#  if you don't have one already
 cp conf/cpmrc-default ~/.cpmrc
 cd share/cpm 
 ./import.sh general passwordsafe/example.txt
+cp -i cpm_convert.db ~/.cpmdb
 
 And you are ready to go!
