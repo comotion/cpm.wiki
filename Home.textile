@@ -1,4 +1,4 @@
-.h1 CPM
+h1. CPM
 *CPM* is the *Console Password Management* tool, which allows you to securely store passwords and other key=value pairs in an encrypted XML tree. 
 A single CPM database can be securely used by several people at the same time, see [[multiuser CPM]].
 
