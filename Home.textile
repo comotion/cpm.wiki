@@ -5,6 +5,9 @@ A single CPM database can be securely used by several people at the same time, s
 
 *CPM* is adopted here since I've fixed some minor issues of bit rot. 
 
+*Install from package*
+See the "downloads section for Debian packages":http://github.com/comotion/cpm/downloads
+
 *Build dependencies*
 apt-get install     libcdk5 libcdk5-dev cracklib-runtime cracklib2 cracklib2-dev libdotconf1.0 libdotconf-dev libgpgme11 libgpgme11-dev libncurses5 libncurses5-dev zlib1g zlib1g-dev gettext
 
