@@ -1,1 +1,20 @@
-Welcome to the cpm wiki!
+*CPM* is adopted here since I've fixed some minor issues of bit rot. 
+
+*Build* with:
+./configure --with-crack-dict=/var/cache/cracklib/cracklib_dict
+make
+
+*Run* with:
+chown root:root cpm
+chmod +s cpm
+./cpm
+
+*Install* with: 
+make install
+
+*Set up* your password db with:
+cp conf/cpmrc-default ~/.cpmrc
+cd share/cpm 
+./import.sh general passwordsafe/example.txt
+
+And you are ready to go!
