@@ -1,7 +1,7 @@
 *CPM* is adopted here since I've fixed some minor issues of bit rot. 
 
 *Build dependencies*
-apt-get install     libcdk5 libcdk5-dev cracklib-runtime cracklib2 cracklib2-dev libdotconf1.0 libdotconf-dev libgpgme11 libgpgme11-dev libncurses5 libncurses5-dev zlib1g zlib1g-dev
+apt-get install     libcdk5 libcdk5-dev cracklib-runtime cracklib2 cracklib2-dev libdotconf1.0 libdotconf-dev libgpgme11 libgpgme11-dev libncurses5 libncurses5-dev zlib1g zlib1g-dev gettext
 
 *Build* with:
 ./configure --with-crack-dict=/var/cache/cracklib/cracklib_dict
