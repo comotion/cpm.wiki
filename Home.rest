@@ -15,7 +15,10 @@ See the downloads section for Debian packages at http://github.com/comotion/cpm/
 
 To install, download the package and run
 :: 
-  dpkg -i cpm_0.25~beta-2debian3_amd64.deb
+  # dependencies
+  me@mine:~# apt-get install libcdk5 libcrack2 libdotconf1.0 libgpg-error0 libgpgme11 libncursesw5 libxml2 zlib1g
+  # installation
+  me@mine:~# dpkg -i cpm_0.25~beta-2debian3_amd64.deb
 
 Quick Start
 ----------------
