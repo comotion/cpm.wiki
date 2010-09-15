@@ -2,6 +2,7 @@ Using revision control with CPM
 =======================
 
 Since the CPM password database is encrypted, we can safely check it into a revision control system to receive the following benefits:
+
 * audit trail (who changed the password database)
 * backups (passwords are stored centrally and on user nodes)
 * easy rollbacks
