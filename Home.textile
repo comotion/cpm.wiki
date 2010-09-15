@@ -6,6 +6,7 @@ A single CPM database can be securely used by several people at the same time, s
 *CPM* is adopted here since I've fixed some minor issues of bit rot. 
 
 *Install from package*
+*Ubuntu 10.04 LTS 64bit users: install the _debian_ package cpm_0.25~beta-2debian2_amd64.deb*
 See the "downloads section for Debian packages":http://github.com/comotion/cpm/downloads
 
 *Build dependencies*
