@@ -13,6 +13,10 @@ Install from package
 *Ubuntu 10.04 LTS 64bit users: install the _debian_ package cpm_0.25~beta-2debian3_amd64.deb*
 See the downloads section for Debian packages at http://github.com/comotion/cpm/downloads
 
+To install, download the package and run
+:: 
+  dpkg -i cpm_0.25~beta-2debian3_amd64.deb
+
 Quick Start
 ----------------
 You need: a GPG key and 3 minutes of your time.
@@ -72,4 +76,4 @@ Set up your password db if you don't have one already:
   ./cpm
 
 
-And you are ready to go!
+And you are ready to go! RPMS package contributions are gratiously accepted!
