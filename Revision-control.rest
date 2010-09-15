@@ -1,0 +1,43 @@
+Using revision control with CPM
+=======================
+
+Since the CPM password database is encrypted, we can safely check it into a revision control system to receive the following benefits:
+* audit trail (who changed the password database)
+* backups (passwords are stored centrally and on user nodes)
+* easy rollbacks
+* lock notification for multiple users
+
+Note however that since the database is encrypted we _cannot_ see which passwords have been added/modified/deleted unless we decrypt the database.
+
+When using a cpm wrapper script to access the database, the checkout/diff/checkin can be automated to the point where all you're interacting with is CPM.
+
+Here is how to use CPM with GIT on ubuntu and debian:
+::
+ ## generic git server repo instructions 
+ # create a git user 
+ root@server# groupadd -g 617 git && useradd -g 617 -u 617 git
+ root@server# su git
+ # add users keys to git's authorized keys
+ git@server$ mkdir -p .ssh && chmod 700 .ssh cat me.pub you.pub him.pub >> .ssh/authorized_keys
+ # create a bare git repo on the _server_
+ git@server$ git init --bare cpmdb.git
+ ## importing your CPM database
+ # fetch the empty repo from a user machine
+ me@mine$ git clone git@server:cpmdb.git
+ # import your cpmdb and cpmrc
+ me@mine$ mv ~/.cpmdb ~/.cpmrc cpmdb/ && cd cpmdb && git add cpmdb cpmrc && git commit -m 'initial'
+ # import the cpmgit wrapper
+ me@mine$ cat > cpmgit << EOF
+ #!/bin/sh
+ cd ~/cpmdb
+ git pull
+ /usr/bin/cpm -f cpmdb -c cpmrc
+ if [ -z "`git diff --name-only`" ]
+ then
+    echo "No change"
+ else
+    git commit -a
+    git push
+ fi
+ EOF
+ 
