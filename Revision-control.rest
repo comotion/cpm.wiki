@@ -12,7 +12,8 @@ Note however that since the database is encrypted we _cannot_ see which password
 When using a cpm wrapper script to access the database, the checkout/diff/checkin can be automated to the point where all you're interacting with is CPM.
 
 Here is how to use CPM with GIT on ubuntu and debian:
-First, set up CPM as per usual.
+
+[[First, set up CPM as per usual|Home]]. Then, follow this scripted guide:
 ::
  ## Create a git repo
  # create a git user 
