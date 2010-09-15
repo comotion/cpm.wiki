@@ -12,20 +12,26 @@ Note however that since the database is encrypted we _cannot_ see which password
 When using a cpm wrapper script to access the database, the checkout/diff/checkin can be automated to the point where all you're interacting with is CPM.
 
 Here is how to use CPM with GIT on ubuntu and debian:
+First, set up CPM as per usual.
 ::
- ## generic git server repo instructions 
+ ## Create a git repo
  # create a git user 
  root@server# groupadd -g 617 git && useradd -g 617 -u 617 git
  root@server# su git
+
  # add users keys to git's authorized keys
  git@server$ mkdir -p .ssh && chmod 700 .ssh cat me.pub you.pub him.pub >> .ssh/authorized_keys
+
  # create a bare git repo on the _server_
  git@server$ git init --bare cpmdb.git
- ## importing your CPM database
+
+ ## setup your CPM database in GIT
  # fetch the empty repo from a user machine
  me@mine$ git clone git@server:cpmdb.git
+
  # import your cpmdb and cpmrc
- me@mine$ mv ~/.cpmdb ~/.cpmrc cpmdb/ && cd cpmdb && git add cpmdb cpmrc && git commit -m 'initial'
+ me@mine$ mv ~/.cpmdb ~/.cpmrc cpmdb/
+
  # import the cpmgit wrapper
  me@mine$ cat > cpmgit << EOF
  #!/bin/sh
@@ -40,4 +46,13 @@ Here is how to use CPM with GIT on ubuntu and debian:
     git push
  fi
  EOF
- 
+ me@mine$ chmod +x cpmgit
+
+ # Commit and push the changes
+ me@mine$ git add cpmrc cpmdb cpmgit && git commit -m 'initial'
+ # install the cpmgit script
+ me@mine$ mkdir -p ~/bin & ln -s ~/cpmdb/cpmgit ~/bin
+
+ ## Use the 'cpmgit' script every day
+ me@mine$ cpmgit
+ ## Wash, rinse, repeat
