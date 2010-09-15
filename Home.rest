@@ -30,26 +30,39 @@ For more info read http://kacper.blog.linpro.no/archives/135
 Doing it by hand
 ============
 
-*Build dependencies*
-apt-get install     libcdk5 libcdk5-dev cracklib-runtime cracklib2 cracklib2-dev libdotconf1.0 libdotconf-dev libgpgme11 libgpgme11-dev libncurses5 libncurses5-dev zlib1g zlib1g-dev gettext
+Build dependencies
+----------------------------
+::
+  apt-get install libcdk5 libcdk5-dev cracklib-runtime cracklib2 cracklib2-dev libdotconf1.0 libdotconf-dev libgpgme11 libgpgme11-dev libncurses5 libncurses5-dev zlib1g zlib1g-dev gettext
 
-*Build* with:
-./configure --with-crack-dict=/var/cache/cracklib/cracklib_dict
-make
+Building
+------------
+::
+  ./configure --with-crack-dict=/var/cache/cracklib/cracklib_dict
+  make
 
-*Run* with:
-chown root:root cpm
-chmod +s cpm
-./cpm
+Installation
+----------------
+::
+  make install
 
-*Install* with: 
-make install
+CPM must be SUID root to aquire the necessary locks to safely store your passwords. Set up the right bits:
+::
+  chown root:root /usr/local/bin/cpm
+  chmod +s /usr/local/bincpm
 
-*Set up* your password db:
- if you don't have one already
+Running
+------------
+
+Set up your password db if you don't have one already:
+
 cp conf/cpmrc-default ~/.cpmrc
 cd share/cpm 
 ./import.sh general passwordsafe/example.txt
 cp -i cpm_convert.db ~/.cpmdb
+
+::
+  ./cpm
+
 
 And you are ready to go!
