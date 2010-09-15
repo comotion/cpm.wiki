@@ -29,11 +29,18 @@ For more info read http://kacper.blog.linpro.no/archives/135
 
 Doing it by hand
 ============
+You can do everything the hard way... but most people prefer the "Quick Start" routines outlined above. If you still insist, below is a step-by-step guide to doing most everything manually.
 
 Build dependencies
 ----------------------------
+CPM needs cdk, cracklib, dotconf, gpgme, ncurses, gettext and zlib to build.
 ::
-  apt-get install libcdk5 libcdk5-dev cracklib-runtime cracklib2 cracklib2-dev libdotconf1.0 libdotconf-dev libgpgme11 libgpgme11-dev libncurses5 libncurses5-dev zlib1g zlib1g-dev gettext
+  apt-get install libcdk5 libcdk5-dev \
+    cracklib-runtime cracklib2 cracklib2-dev \
+    libdotconf1.0 libdotconf-dev \
+    libgpgme11 libgpgme11-dev \
+    libncurses5 libncurses5-dev \
+    zlib1g zlib1g-dev gettext
 
 Building
 ------------
@@ -55,11 +62,11 @@ Running
 ------------
 
 Set up your password db if you don't have one already:
-
-cp conf/cpmrc-default ~/.cpmrc
-cd share/cpm 
-./import.sh general passwordsafe/example.txt
-cp -i cpm_convert.db ~/.cpmdb
+::
+  cp conf/cpmrc-default ~/.cpmrc
+  cd share/cpm 
+  ./import.sh general passwordsafe/example.txt
+  cp -i cpm_convert.db ~/.cpmdb
 
 ::
   ./cpm
