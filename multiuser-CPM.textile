@@ -13,5 +13,5 @@ The way CPM does this is by encrypting the password database with several public
 # DONE! the database can be opened by MyBuddy's key. Repeat for OtherBuddy etc.
 
 A practical way to share the database is either through
-* wrapper scrips that check the database in and out of GIT or SVN
+* [[Revision control]] wrapper scrips that check the database in and out of GIT or SVN
 * a common system that stores the database, accessible to both users
