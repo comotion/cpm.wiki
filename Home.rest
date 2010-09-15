@@ -29,7 +29,11 @@ Run CPM and add your passwords! Exit by hitting ESC to save the keys.
 ::
  me@mine:$ cpm
 
-For more info read http://kacper.blog.linpro.no/archives/135
+*and you have a working CPM install*
+
+For a good read on CPM go to http://kacper.blog.linpro.no/archives/135
+
+If you're sharing your CPM database with others, see [[revision control]].
 
 Doing it by hand
 ============
