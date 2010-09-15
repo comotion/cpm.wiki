@@ -22,12 +22,12 @@ Quick Start
 You need: a GPG key and 3 minutes of your time.
 Create the password database (only once):
 ::
- me@mine:$ create-cpmdb
+ me@mine:~$ create-cpmdb
 Use your GPG key to encrypt the database. This puts a .cpmdb file in your home folder.
 
 Run CPM and add your passwords! Exit by hitting ESC to save the keys.
 ::
- me@mine:$ cpm
+ me@mine:~$ cpm
 
 *and you have a working CPM install*
 
