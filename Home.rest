@@ -51,6 +51,7 @@ CPM needs cdk, cracklib, dotconf, gpgme, ncurses, gettext and zlib to build.
     libdotconf1.0 libdotconf-dev \
     libgpgme11 libgpgme11-dev \
     libncurses5 libncurses5-dev \
+    libxml2-dev libxml2-utils \
     zlib1g zlib1g-dev gettext
 
 Building
