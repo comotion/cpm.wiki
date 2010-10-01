@@ -38,6 +38,17 @@ For a good read on CPM go to http://kacper.blog.linpro.no/archives/135
 
 If you're sharing your CPM database with others, see [[revision control]].
 
+memlock limits
+-----------------
+To avoid the memlock warning on cpm start, add the following to your /etc/security/limits.conf
+
+::
+
+   @cpm - memlock unlimited
+
+Where 'cpm' is a group that your user is a member of!
+
+
 Doing it by hand
 ============
 You can do everything the hard way... but most people prefer the "Quick Start" routines outlined above. If you still insist, below is a step-by-step guide to doing most everything manually.
