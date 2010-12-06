@@ -23,33 +23,33 @@ Here is how to use CPM with GIT on ubuntu and debian:
 
  # add users keys to git's authorized keys
  git@server$ mkdir -p .ssh && chmod 700 .ssh cat me.pub you.pub him.pub >> .ssh/authorized_keys
+ 
+  # create a bare git repo on the _server_
+  git@server$ git init --bare cpmdb.git
+ 
+  ## setup your CPM database in GIT
+  # fetch the empty repo from a user machine
+  me@mine$ git clone git@server:cpmdb.git
 
- # create a bare git repo on the _server_
- git@server$ git init --bare cpmdb.git
+  # import your cpmdb and cpmrc
+  me@mine$ mv ~/.cpmdb ~/.cpmrc cpmdb/
 
- ## setup your CPM database in GIT
- # fetch the empty repo from a user machine
- me@mine$ git clone git@server:cpmdb.git
-
- # import your cpmdb and cpmrc
- me@mine$ mv ~/.cpmdb ~/.cpmrc cpmdb/
-
- # import the cpmgit wrapper
- me@mine$ cat > cpmgit << EOF
- #!/bin/sh
- cd ~/cpmdb
- git pull
- /usr/bin/cpm -f cpmdb -c cpmrc
- if [ -z "`git diff --name-only`" ]
- then
-    echo "No change"
- else
-    git commit -a
-    git push
- fi
- EOF
- me@mine$ chmod +x cpmgit
-
+  # import the cpmgit wrapper
+  me@mine$ cat > cpmgit << EOF
+  #!/bin/sh
+  cd ~/cpmdb
+  git pull
+  /usr/bin/cpm -f cpmdb -c cpmrc
+  if [ -z "`git diff --name-only`" ]
+  then
+     echo "No change"
+  else
+     git commit -a
+     git push
+  fi
+  EOF
+  me@mine$ chmod +x cpmgit
+ 
  # Commit and push the changes
  me@mine$ git add cpmrc cpmdb cpmgit && git commit -m 'initial'
  # install the cpmgit script
@@ -58,3 +58,18 @@ Here is how to use CPM with GIT on ubuntu and debian:
  ## Use the 'cpmgit' script every day
  me@mine$ cpmgit
  ## Wash, rinse, repeat
+
+Upon the eventual conflict
+===================
+
+If / when you get a commit conflict (git rejects your push) this means you added some passwords while someone else added some passwords, and the other guy beat you to the push.
+You haven't lost the passwords you added - they are still in ~/cpmdb/cpmdb. To get back to normal you should reset, pull their changes and then add your own changes. Here's how to do that:
+::
+
+ ## open up cpmdb first and find your passwords just incase you forgot which password add/change caused the conflict
+ me@mine$ cpm -f ~/cpmdb/cpmdb
+ ## reset the repo, deleting your changess
+ me@mine$ git reset --hard
+ ## run cpmgit as normal
+ me@mine$ cpmgit
+ ## add your passwords and push quickly now to avoid having the same problem!
