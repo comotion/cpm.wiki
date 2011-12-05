@@ -14,8 +14,8 @@ See the downloads section for Debian packages at http://github.com/comotion/cpm/
 
 To install, download the package and run
 :: 
-  # dependencies
 
+  # dependencies
   me@mine:~# apt-get install libcdk5 libcrack2 libdotconf1.0 libgpg-error0 libgpgme11 libxml2 libxml2-utils libpth20
 
   # installation (replace with package appropriate for your arch and distro)
