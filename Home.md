@@ -10,15 +10,16 @@ CPM passwords can be revision controlled, see [[revision control]].
 
 Install from package
 ===============
-*Ubuntu 10.04 LTS 64bit users: install the _debian_ package cpm_0.25~beta-2debian3_amd64.deb*
 See the downloads section for Debian packages at http://github.com/comotion/cpm/downloads
 
 To install, download the package and run
 :: 
   # dependencies
-  me@mine:~# apt-get install libcdk5 libcrack2 libdotconf1.0 libgpg-error0 libgpgme11 libncursesw5 libxml2 libxml2-utils zlib1g
-  # installation
-  me@mine:~# dpkg -i cpm_0.25~beta-2debian3_amd64.deb
+
+  me@mine:~# apt-get install libcdk5 libcrack2 libdotconf1.0 libgpg-error0 libgpgme11 libxml2 libxml2-utils libpth20
+
+  # installation (replace with package appropriate for your arch and distro)
+  me@mine:~# dpkg -i cpm_0.26-1_i386.deb
 
 Quick Start
 ----------------
