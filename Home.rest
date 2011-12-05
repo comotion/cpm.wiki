@@ -9,14 +9,24 @@ CPM passwords can be revision controlled, see [[revision control]].
 *CPM* is adopted here since I've fixed some minor issues of bit rot. 
 
 Install from package
-===============
+====================
+
+CPM is part of debian as of the *wheezy* distribution. If you are running wheezy or later,
+simply install CPM through apt:
+
+::
+  
+  me@mine:~# apt-get install cpm
+
 See the downloads section for Debian packages at http://github.com/comotion/cpm/downloads
 
 To install, download the package and run
 :: 
 
   # dependencies
-  me@mine:~# apt-get install libcdk5 libcrack2 libdotconf1.0 libgpg-error0 libgpgme11 libxml2 libxml2-utils libpth20
+  me@mine:~# apt-get install \
+      libcdk5 libcrack2 libdotconf1.0 libgpg-error0 \
+      libgpgme11 libxml2 libxml2-utils libpth20
 
   # installation (replace with package appropriate for your arch and distro)
   me@mine:~# dpkg -i cpm_0.26-1_i386.deb
