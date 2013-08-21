@@ -1,8 +1,10 @@
 Many users can share passwords with CPM securely.
+
 The way CPM does this is by encrypting the password database with several public keys. This way all the keys on the recipient list can decrypt the password database.
 
 Howto setup multiuser CPM
----------------------------------------
+========================
+
 ::
  # Make sure you have the keys of the folks you are sharing your passwords with
  #* gpg --list-keys MyBuddy
