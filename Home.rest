@@ -59,6 +59,10 @@ To avoid the memlock warning on cpm start, add the following to your /etc/securi
 
 Where 'cpm' is a group that your user is a member of!
 
+Multiuser CPM
+=============
+
+The two ways to do this are documented in [[multiuser CPM]].
 
 Doing it by hand
 ============
