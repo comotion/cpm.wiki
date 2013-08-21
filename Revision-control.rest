@@ -4,10 +4,12 @@ Using revision control with CPM
 
 Since the CPM password database is encrypted, we can safely check it into a revision control system like git to receive the following benefits:
 
-* audit trail (who changed the password database)
+* securely access password base from many computers
+* securely share passwords with other people
 * backups (passwords are stored centrally and on user nodes)
 * easy rollbacks
 * lock notification for multiple users
+* audit trail (who changed the password database)
 
 CPM in git is useful when a group of people is sharing secrets in an organized way, but furthermore has advantages over regular CPM *even in a single-user setting* where you share your passwords with yourself across multiple machines.
 
