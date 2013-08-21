@@ -20,8 +20,6 @@ Here is how to use CPM with GIT on ubuntu and debian:
 Create decentralized CPM
 ----------------------------
 
-blargh
-
 ::
 
  ## Create a git repo
