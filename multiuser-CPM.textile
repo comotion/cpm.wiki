@@ -6,7 +6,7 @@ Add keys to your database
 -------------------------
 
 ::
-
+<pre><code>
  # Make sure you have the keys of the folks you are sharing your passwords with
  #* gpg --list-keys MyBuddy
  # Enter CPM and hit CTRL-K
@@ -15,6 +15,7 @@ Add keys to your database
  #* In unpatched CPM, the new key will not show up in the list unless you hit ENTER two more times.
  # quit CPM, saving the database
  # DONE! the database can be opened by MyBuddy's key. Repeat for OtherBuddy etc.
+</code></pre>
 
 Sharing the CPM database
 ------------------------
