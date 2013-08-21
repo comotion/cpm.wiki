@@ -1,0 +1,1 @@
+Make sure that the users keep access to the database, the cpmdb file and containing directory should be owned and writable by a group common to all the users sharing the password database. The directory have the suid/sgid bits set so that files inherit the parent directory's user and group.
