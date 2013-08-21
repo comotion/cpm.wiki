@@ -1,1 +1,18 @@
-Make sure that the users keep access to the database, the cpmdb file and containing directory should be owned and writable by a group common to all the users sharing the password database. The directory have the suid/sgid bits set so that files inherit the parent directory's user and group.
+These are instructions for setting up a CPM database on one system to be shared by multiple user accounts.
+
+To make sure that the users keep access to the database, the cpmdb file and containing directory should be owned and writable by a group common to all the users sharing the password database. The directory have the suid/sgid bits set so that files inherit the parent directory's user and group.
+
+::
+ for user in u1 u2 u3
+ do
+   adduser $user cpm
+ done
+ 
+ # make sure permissions are allright
+ chgrp -R cpm /path/to/cpmdb
+ chmod ug+s /path/to/cpmdb
+
+ # make the cpmdb system-default
+ sed 's@# DatabaseFile /tmp/testdb@/path/to/cpmdb@' /etc/cpmrc
+
+Each user must either have their private keys stored on the central server, or must forward their gpg auth using gpg-agent to the central server.
