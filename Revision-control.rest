@@ -2,8 +2,6 @@
 Using revision control with CPM
 ===============================
 
-This page broke due to a github bug :-(
-
 Since the CPM password database is encrypted, we can safely check it into a revision control system to receive the following benefits:
 
 * audit trail (who changed the password database)
@@ -111,4 +109,4 @@ You haven't lost the passwords you added - they are still in ~/cpmdb/cpmdb. To g
  me@mine$ cpmgit
  ## add your passwords and push quickly now to avoid having the same problem!
 
-This page broke due to a github bug :-(
+
