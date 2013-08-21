@@ -69,17 +69,33 @@ blargh
   me@mine$ cpmgit
  ## Wash, rinse, repeat
 
-Deploy existing decentralized CPM
+Caveats:
+
+ * all users on the central server should be members of the group that owns the git repo
+ * the central git repo should be shared to avoid permission problems.
+
+
+Using decentralized CPM
 ---------------------------------
 
 If someone already has a CPM database in git they want to share with you,
-simply clone the git repo, install the script and use gpg-agent or gnome-keyring to avoid punching passwords too often. You can even use GPG-smartcards if you wish.
+simply:
 
-Some caveats
--------------
- * all users on the central server should be members of the same group
- * the central git repo should be shared to avoid permission problems
- * all users must have all other users in their gpg public key ring, *and they must trust these keys*, otherwise CPM will refuse to operate on the database
+ #. clone the git repo
+ #. install the script
+ #. use cpmgit!
+
+Recommendations:
+
+ * on commit, *do not type any message in the gitlog*. Write a single, meaningless letter. If you write a log you risk leaking what is stored in the database into the git log, which is important info even if it isn't the passwords themselves!
+ * use gpg-agent or gnome-keyring to avoid punching passwords too often. 
+ * put your gpg private keys on GPG-smartcards for added security
+ * you must have all other users in their gpg public key ring, *and you must trust these keys*, otherwise CPM will refuse to operate on the database.
+
+
+For better results, trust the keys!
+----------------------------------
+
 
 ::
   
@@ -87,6 +103,16 @@ Some caveats
   gpg --update-trustdb # give marginal trust to above keys
   
 
+Offline CPM access
+------------------
+
+With this setup, if you are offline or the git server is inaccessible, the script will stall trying to fetch the newest revision of the password database. To get at your passwords when offline, do:
+
+::
+ 
+ cd path/to/cpmgit && cpm -c cpmrc -f cpmdb
+
+If you make any changes you can git -am x commit them, but since you are offline you are increasing the odds of causing a conflict by not having the most recent database available and not pushing your changes to the rest of the group.
  
 
 Using multiple CPM databases
