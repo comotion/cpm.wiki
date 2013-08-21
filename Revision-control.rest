@@ -15,7 +15,12 @@ When using a cpm wrapper script to access the database, the checkout/diff/checki
 Here is how to use CPM with GIT on ubuntu and debian:
 
 [[First, set up CPM as per usual|Home]]. Then, follow this scripted guide:
+
+Create decentralized CPM
+----------------------------
+
 ::
+
  ## Create a git repo
  # create a git user 
  root@server# groupadd -g 617 git && useradd -g 617 -u 617 git
@@ -25,7 +30,7 @@ Here is how to use CPM with GIT on ubuntu and debian:
  git@server$ mkdir -p .ssh && chmod 700 .ssh cat me.pub you.pub him.pub >> .ssh/authorized_keys
  
   # create a bare git repo on the _server_
-  git@server$ git init --bare cpmdb.git
+  git@server$ git init --bare --shared cpmdb.git
  
   ## setup your CPM database in GIT
   # fetch the empty repo from a user machine
@@ -49,15 +54,42 @@ Here is how to use CPM with GIT on ubuntu and debian:
   fi
   EOF
   me@mine$ chmod +x cpmgit
- 
+ #Run the script, create a cpm database and add your group members keys.
+  me@mine$ ./cpmgit
+
  # Commit and push the changes
- me@mine$ git add cpmrc cpmdb cpmgit && git commit -m 'initial'
+  me@mine$ git add cpmrc cpmdb cpmgit && git commit -m 'initial'
  # install the cpmgit script
- me@mine$ mkdir -p ~/bin & ln -s ~/cpmdb/cpmgit ~/bin
+  me@mine$ mkdir -p ~/bin & ln -s ~/cpmdb/cpmgit ~/bin
 
  ## Use the 'cpmgit' script every day
- me@mine$ cpmgit
+  me@mine$ cpmgit
  ## Wash, rinse, repeat
+
+Deploy existing decentralized CPM
+---------------------------------
+
+If someone already has a CPM database in git they want to share with you,
+simply clone the git repo, install the script and use gpg-agent or gnome-keyring to avoid punching passwords too often. You can even use GPG-smartcards if you wish.
+
+Some caveats
+-------------
+ * all users on the central server should be members of the same group
+ * the central git repo should be shared to avoid permission problems
+ * all users must have all other users in their gpg public key ring, *and they must trust these keys*, otherwise CPM will refuse to operate on the database
+
+::
+  
+  gpg --recv-keys ADHDAFG ASDAFAFH # import group members' keys
+  gpg --update-trustdb # give marginal trust to above keys
+  
+
+ 
+
+Using multiple CPM databases
+===================
+
+You might be sharing different passwords with different groups of people, and this technique makes group sharing easy: simply make a different git repo for each group, encrypt with different keys and make multiple scripts, each of which opens a different database. For instance, you can have *cakecpm* and *muffincpm* for sharing the cake and muffin secret recepies, respectively.
 
 Upon the eventual conflict
 ===================
