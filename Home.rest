@@ -57,7 +57,14 @@ To avoid the memlock warning on cpm start, add the following to your /etc/securi
 
    @cpm - memlock unlimited
 
-Where 'cpm' is a group that your user is a member of!
+Where 'cpm' is a group that your user is a member of.
+An alternative is to allow all users unlimited memlock, which should be fine on a single-user laptop or desktop.
+
+::
+
+   * - memlock unlimited
+
+After changing this setting, you will need to log out and back in again, or reboot your machine.
 
 Multiuser CPM
 =============
