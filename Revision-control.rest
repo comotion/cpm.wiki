@@ -50,7 +50,7 @@ Create decentralized CPM
   cd ~/cpmdb
   git pull
   /usr/bin/cpm -f cpmdb -c cpmrc
-  if [ -z "`git diff --name-only`" ]
+  if [ -z "$(git status --porcelain)" ]
   then
      echo "No change"
   else
