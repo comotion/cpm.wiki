@@ -20,6 +20,13 @@ simply install CPM through apt:
 
 See the downloads section for Debian packages at http://github.com/comotion/cpm/downloads
 
+Backport of CPM from Debian testing/unstable to wheezy for amd64 is
+available here:
+
+::
+
+  deb http://kid.users.bitbit.net/debian/ wheezy main
+
 To install, download the package and run
 :: 
 
