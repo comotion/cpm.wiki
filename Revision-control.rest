@@ -54,6 +54,7 @@ Create decentralized CPM
   then
      echo "No change"
   else
+     # avoid leaking info about what is in store by automagically writing gibberish
      RNDMSG="$(dd if=/dev/urandom bs=100 count=1 | tr -cd '[:alnum:]' | head -c 8)"
      git commit -am "$RNDMSG"
      git push
@@ -90,7 +91,6 @@ simply:
 
 Recommendations:
 
- * on commit, *do not type any message in the gitlog*. Write a single, meaningless letter. If you write a log you risk leaking what is stored in the database into the git log, which is important info even if it isn't the passwords themselves!
  * use gpg-agent or gnome-keyring to avoid punching passwords too often. 
  * put your gpg private keys on GPG-smartcards for added security
  * you must have all other users in their gpg public key ring, *and you must trust these keys*, otherwise CPM will refuse to operate on the database.
@@ -137,4 +137,3 @@ You haven't lost the passwords you added - they are still in ~/cpmdb/cpmdb. To g
  ## run cpmgit as normal
  me@mine$ cpmgit
  ## add your passwords and push quickly now to avoid having the same problem!
-
