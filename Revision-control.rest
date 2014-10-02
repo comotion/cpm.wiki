@@ -54,7 +54,8 @@ Create decentralized CPM
   then
      echo "No change"
   else
-     git commit -a
+     RNDMSG="$(dd if=/dev/urandom bs=100 count=1 | tr -cd '[:alnum:]' | head -c 8)"
+     git commit -am "$RNDMSG"
      git push
   fi
   EOF
@@ -136,5 +137,4 @@ You haven't lost the passwords you added - they are still in ~/cpmdb/cpmdb. To g
  ## run cpmgit as normal
  me@mine$ cpmgit
  ## add your passwords and push quickly now to avoid having the same problem!
-
 
