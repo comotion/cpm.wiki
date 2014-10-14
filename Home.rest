@@ -11,18 +11,28 @@ CPM passwords can be revision controlled, see [[revision control]].
 Install from package
 ====================
 
-CPM is part of debian as of the *wheezy* distribution. If you are running wheezy or later,
+Debian & Ubuntu
+----------------
+
+CPM is part of debian as of the *wheezy* distribution, and part of Ubuntu from 12.04 and onwards.
+If you are running wheezy or later,
 simply install CPM through apt:
 
 ::
   
   me@mine:~# apt-get install cpm
 
-See the downloads section for Debian packages at http://github.com/comotion/cpm/downloads
+Ubuntu Trusty (14.04)
+----------------------
 
-Backport of CPM from Debian testing/unstable to wheezy for amd64 is
+Ubuntu 14.04 unfortunately has a bad version of CPM (0.28) which doesn't work very well due to bug #129929 (https://bugs.launchpad.net/ubuntu/+source/cpm/+bug/1299229).
+Use the CPM packages from jessie, these will work: https://packages.debian.org/jessie/cpm
+
+Debian Wheezy
+--------------
+
+Backport of newer versions of CPM to wheezy for amd64 is
 available here:
-
 ::
 
   deb http://kid.users.bitbit.net/debian/ wheezy main
@@ -36,7 +46,13 @@ To install, download the package and run
       libgpgme11 libxml2 libxml2-utils libpth20
 
   # installation (replace with package appropriate for your arch and distro)
-  me@mine:~# dpkg -i cpm_0.26-1_i386.deb
+  me@mine:~# dpkg -i cpm_0.31-1_i386.deb
+
+
+Older versions
+--------------
+
+See the downloads section for Debian packages at http://github.com/comotion/cpm/downloads
 
 Quick Start
 ----------------
