@@ -11,12 +11,12 @@ Make sure you have the keys of the folks you are sharing your passwords with:
 
  gpg --list-keys MyBuddy
 
-# Enter CPM and hit CTRL-K
-# then hit CTRL-A to add a key
-# Write the email address of the key you want to add, and hit ENTER
-#* In unpatched CPM, the new key will not show up in the list unless you hit ENTER two more times.
-# quit CPM, saving the database
-# DONE! the database can be opened by MyBuddy's key. Repeat for OtherBuddy etc.
+* Enter CPM and hit CTRL-K
+* then hit CTRL-A to add a key
+* Write the email address of the key you want to add, and hit ENTER
+* In unpatched CPM, the new key will not show up in the list unless you hit ENTER two more times.
+* quit CPM, saving the database
+* DONE! the database can be opened by MyBuddy's key. Repeat for OtherBuddy etc.
 
 
 Sharing the CPM database
