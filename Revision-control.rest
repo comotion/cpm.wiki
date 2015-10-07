@@ -92,9 +92,8 @@ simply:
 Recommendations:
 
  * use gpg-agent or gnome-keyring to avoid punching passwords too often. 
- * put your gpg private keys on GPG-smartcards for added security
- * you must have all other users in their gpg public key ring, *and you must trust these keys*, otherwise CPM will refuse to operate on the database.
-
+ * CPM will refuse to open a password file signed by a key you don't trust.  When you add a new member to the database, everyone else needs her key to read the new database, and *they must trust these keys*, otherwise CPM will refuse to operate on the database.
+ * you can put your gpg private keys on GPG-smartcards for added security
 
 For better results, trust the keys!
 ----------------------------------
